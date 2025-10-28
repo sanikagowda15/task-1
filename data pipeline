@@ -1,0 +1,24 @@
+import pandas as pd
+
+def preprocess_data(input_path, output_path):
+    # Load the raw data
+    data = pd.read_csv(input_path)
+
+    # Remove duplicates
+    data = data.drop_duplicates()
+
+    # Fill missing values with 0
+    data = data.fillna(0)
+
+    # Strip leading/trailing spaces in column names
+    data.columns = data.columns.str.strip()
+
+    # Save the cleaned data
+    data.to_csv(output_path, index=False)
+    print("✅ Pipeline completed and data saved successfully!")
+
+# Call the function
+preprocess_data(
+    input_path=r'C:/Users/sanik/OneDrive/Documents/data_pipeline_project/data/sample_data.csv',
+    output_path=r'C:/Users/sanik/OneDrive/Documents/data_pipeline_project/processed_data/cleaned_sample_data.csv'
+)
